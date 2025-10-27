@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Internship Tracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+<div class="container">
+    <h2 class="text-center mb-4">Internship Application Tracker</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Students</h5>
+                    <a href="/students" class="btn btn-primary">Manage Students</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Companies</h5>
+                    <a href="/companies" class="btn btn-primary">Manage Companies</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Internships</h5>
+                    <a href="/internships" class="btn btn-primary">Manage Internships</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Applications</h5>
+                    <a href="/applications" class="btn btn-primary">Manage Applications</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mb-3">Available Internships</h3>
+    <table class="table table-bordered">
+        <thead class="table-light">
+        <tr>
+            <th>Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Duration</th>
+            <th>Stipend</th>
+            <th>Deadline</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="internship : ${listInternships}">
+            <td th:text="${internship.title}"></td>
+            <td th:text="${internship.company.name}"></td>
+            <td th:text="${internship.location}"></td>
+            <td th:text="${internship.durationWeeks} + ' weeks'"></td>
+            <td th:text="${internship.stipend} != null ? '₹' + ${internship.stipend} : 'Unpaid'"></td>
+            <td th:text="${internship.deadline}"></td>
+            <td>
+                <a th:href="@{/internshipDetails/{id}(id=${internship.internshipId})}"
+                   class="btn btn-info btn-sm">View Details</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
